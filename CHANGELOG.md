@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.6.2 - 2026-12-10
+
+### Fixed
+
+- Mini mode showed the usage donuts twice: Claude's web app now wraps the model selector button in a `display: contents` element, and Claude overwrote the id of the element the extension inserted at the start of that wrapper. The extension could no longer find its own element and inserted a second set. The donuts and the status lamp are now inserted outside that wrapper
+
 ## v1.6.1 - 2026-10-05
 
 ### Fixed

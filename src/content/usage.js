@@ -433,7 +433,15 @@ function findMiniInsertTarget() {
       }
       el = el.parentElement;
     }
-    return btn;
+    // display:contents のラッパー内に置くと Claude 側に id を書き換えられるため、外側に出す
+    let target = btn;
+    while (
+      target.parentElement &&
+      getComputedStyle(target.parentElement).display === "contents"
+    ) {
+      target = target.parentElement;
+    }
+    return target;
   }
   return null;
 }
